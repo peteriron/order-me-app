@@ -7,6 +7,8 @@ on:
     # which would offer installed apps an "update" with nothing new in it. The PR has already run the checks.
     paths-ignore: ['**.md', 'docs/**', 'LICENSE', '.github/dependabot.yml']
   pull_request:
+  # Redeploy by hand (gh workflow run CI), e.g. after GitHub Pages was switched off and on again.
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -33,7 +35,7 @@ jobs:
       - run: npm run test:e2e
 
   deploy:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     needs: test
     runs-on: ubuntu-latest
     permissions:
