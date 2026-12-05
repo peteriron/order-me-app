@@ -2,6 +2,14 @@
 
 All notable changes to OrderMe ("This round is on me" / "Dit rondje is van mij"). Versions follow [semantic versioning](https://semver.org/): the version is shown at the bottom of the Settings page, with the build number and date.
 
+## 6.0.1 (2026-12-05)
+
+Maintenance: nothing changes in how the app looks or works.
+
+- The app is online again at <https://peteriron.github.io/order-me-app/>, after GitHub Pages had been switched off.
+- The site can now be redeployed by hand (`gh workflow run CI --ref main`), without a new commit.
+- Updated the libraries the app is built with: React 19.3, Vite 8.4, vite-plugin-pwa 2.0 (the offline and update support), Vitest 5.1, Playwright 1.65, oxlint 1.95, and newer source-map-js, fast-uri, terser, cross-spawn and serialize-javascript (Dependabot alerts). The CI uses actions/setup-node 7.1.
+
 ## 6.0.0 (2026-10-11)
 
 ### Groups, drawn as boxes
